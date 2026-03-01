@@ -247,6 +247,38 @@ export function mapSVOtoSOV(input: string): SyntaxMapResult | null {
   };
 }
 
+// ─── SOV → SVO mapping (Telugu cognitive → English academic) ──────────────────
+export function mapSOVtoSVO(input: string): SyntaxMapResult | null {
+  const cleanSentence = input.trim().replace(/[.!?]+$/, "");
+  const words = cleanSentence.split(/\s+/).filter(Boolean);
+
+  if (words.length < 3) return null;
+
+  // SOV: first word/phrase = subject, last word = verb, middle = object
+  // Simple heuristic: first word is subject, last word is verb, middle is object
+  const subject = words[0];
+  const verb = words[words.length - 1];
+  const objectWords = words.slice(1, words.length - 1);
+  const objectPhrase = objectWords.join(" ");
+
+  if (!objectPhrase.trim()) return null;
+
+  // SVO reorder: Subject Verb Object
+  const englishOrder = [subject, verb, objectPhrase].filter(Boolean).join(" ");
+
+  return {
+    original: input,
+    subject,
+    verb,
+    object: objectPhrase,
+    teluguOrder: englishOrder, // repurposed field: reordered SVO output
+    subjectAnnotation: "Subject (కర్త — Karta) — retained at start",
+    verbAnnotation:
+      "Verb (క్రియ — Kriya) — moved from end to after subject (English SVO)",
+    objectAnnotation: "Object (కర్మ — Karma) — moved after verb (English SVO)",
+  };
+}
+
 export const linguisticComparisonData = [
   {
     feature: "Default Word Order",

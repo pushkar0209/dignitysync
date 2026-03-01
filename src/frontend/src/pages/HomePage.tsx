@@ -128,7 +128,7 @@ export default function HomePage() {
             >
               <div className="w-14 h-14 rounded-xl overflow-hidden shadow-saffron">
                 <img
-                  src="/assets/generated/dignitysync-logo-transparent.dim_200x200.png"
+                  src="/assets/generated/dignitysync-logo-transparent.dim_400x400.png"
                   alt="DignitySync"
                   className="w-full h-full object-contain"
                 />
